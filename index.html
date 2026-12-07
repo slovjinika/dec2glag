@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glagolitic Numerals Converter: Number to Glagolitic | dec2glag</title>
+<meta name="description" content="Free online converter between decimal numbers and Glagolitic numerals. Titlo, dotted notation, letter keyboard, history and a printable numeral seal. 12 languages.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://slovjinika.github.io/dec2glag/">
+<link rel="alternate" hreflang="x-default" href="https://slovjinika.github.io/dec2glag/">
+<link rel="alternate" hreflang="en" href="https://slovjinika.github.io/dec2glag/?lang=en">
+<link rel="alternate" hreflang="uk" href="https://slovjinika.github.io/dec2glag/?lang=uk">
+<link rel="alternate" hreflang="be" href="https://slovjinika.github.io/dec2glag/?lang=be">
+<link rel="alternate" hreflang="ru" href="https://slovjinika.github.io/dec2glag/?lang=ru">
+<link rel="alternate" hreflang="bg" href="https://slovjinika.github.io/dec2glag/?lang=bg">
+<link rel="alternate" hreflang="mk" href="https://slovjinika.github.io/dec2glag/?lang=mk">
+<link rel="alternate" hreflang="sr" href="https://slovjinika.github.io/dec2glag/?lang=sr">
+<link rel="alternate" hreflang="hr" href="https://slovjinika.github.io/dec2glag/?lang=hr">
+<link rel="alternate" hreflang="cs" href="https://slovjinika.github.io/dec2glag/?lang=cs">
+<link rel="alternate" hreflang="sk" href="https://slovjinika.github.io/dec2glag/?lang=sk">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glagolitic Numerals Converter | dec2glag">
+<meta property="og:description" content="Convert numbers to Glagolitic numerals and back. Titlo, dots, history, numeral seal in SVG.">
+<meta property="og:url" content="https://slovjinika.github.io/dec2glag/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"dec2glag: Glagolitic Numerals Converter","url":"https://slovjinika.github.io/dec2glag/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","uk","be","ru","bg","mk","sr","cnr","rue","hr","cs","sk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>try{var t=localStorage.getItem("glag-theme")||"auto";document.documentElement.dataset.theme=t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Glagolitic&amp;display=swap">
+<!-- Ponomar is loaded only for the titlo (U+0483) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ponomar&amp;text=%D2%83&amp;display=swap">
+<style>
+:root{--bg:#eceff2;--card:#fff;--fg:#1c2733;--mut:#5b6a78;--line:#d2dae1;--acc:#1f4aa8;--accfg:#fff;--soft:#e4eaf4;--err:#9b1c1c;--errbg:#fde8e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#1e1f29;--card:#282a36;--fg:#f8f8f2;--mut:#a4adcf;--line:#44475a;--acc:#bd93f9;--accfg:#282a36;--soft:#343746;--err:#ff7b7b;--errbg:#3f2836;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:660px;margin:0 auto;padding:16px 12px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font:600 1.3rem/1.2 "Noto Sans",system-ui,sans-serif}
+.ico{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-size:1.15rem;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+#sp{display:grid;gap:10px}
+#sp label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);max-width:60%}
+@font-face{font-family:CyrNum;src:local("Ponomar Unicode TT"),local("PonomarUnicodeTT"),local("Ponomar Unicode");unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F,U+20DD}
+.cu{font-family:"Noto Sans Glagolitic","Noto Sans","Segoe UI Historic",Ponomar,CyrNum,"Menaion Unicode TT","DejaVu Sans",FreeSerif,sans-serif}
+.lblrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;margin-bottom:6px}
+label.main{font-weight:600;flex:1 1 11rem}
+.badge{font-size:.82rem;color:var(--acc);background:var(--soft);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.field{position:relative;border-radius:10px}
+#q{width:100%;font:1.45rem/1.3 "Noto Sans Glagolitic","Noto Sans","Segoe UI Historic",Ponomar,CyrNum,"Menaion Unicode TT","DejaVu Sans",FreeSerif,sans-serif;padding:9px 46px 9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);transition:border-color .15s}
+#q:focus{outline:none;border-color:var(--acc)}
+.clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:1.5rem;cursor:pointer}
+.clr[hidden],.err[hidden],[hidden]{display:none!important}
+.opt{display:inline-flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--acc)}
+.lbl{color:var(--mut);font-size:.88rem;margin-bottom:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.big{font-size:2.4rem;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+.num{font-variant-numeric:tabular-nums}
+.btn{font:inherit;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--accfg);cursor:pointer;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.btn.alt{background:none;color:var(--acc);box-shadow:0 3px 0 var(--line)}
+.btn.ok{background:#1f7a3d;border-color:#1f7a3d;color:#fff;animation:pop .28s}
+.parts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:2px 8px;background:var(--soft);border-radius:8px}
+.chip b{font-size:1.3rem;font-weight:400;line-height:1.3}
+.chip i{font-style:normal;font-size:.8rem;color:var(--mut)}
+.note{margin:8px 0 0;padding:5px 10px;border-radius:8px;background:var(--soft);color:var(--mut);font-size:.88rem}
+.canon{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.ex{font-size:1rem;margin:2px 6px 2px 0;padding:5px 12px;min-height:38px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--fg);cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.canon .ex{font-size:1.5rem}
+.canon .num{font-size:1.8rem}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.hh{display:flex;justify-content:space-between;align-items:center}
+.hh .ico{width:34px;height:34px}
+.hl{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.hl .ex{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.25;border-radius:10px;margin:0}
+#pal{display:grid;gap:8px;margin-top:8px}
+.prow{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.prow .lbl{grid-column:1/-1;margin:0}
+.prow.sp{display:flex;flex-wrap:wrap}
+.key{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:1px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer;font:inherit;box-shadow:0 2px 0 var(--line)}
+.prow.sp .key{min-width:48px;flex:1}
+.key .k{font-size:1.25rem;line-height:1.2}
+.key small{font-size:.66rem;color:var(--mut)}
+.key:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn,.key,.ex{transition:transform .12s,box-shadow .12s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.btn:not(:disabled):active,.key:not(:disabled):active,.ex:active{transform:translateY(2px);box-shadow:none}
+@media (hover:hover){.key:not(:disabled):hover,.ex:hover{background:var(--soft)}}
+#seal svg{display:block;width:100%;height:auto;max-width:520px;margin:8px auto;border:1px solid var(--line);background:#fff}
+#sd .btn{width:100%}
+.field.bad #q{border-color:var(--err);background:var(--errbg)}
+.field.nope #q{border-color:var(--err)}
+.err{margin:6px 2px 0;color:var(--err);font-size:.93rem;line-height:1.4;animation:errin .18s}
+.shake{animation:shake .42s ease-out}
+#res:empty{display:none}
+.foot{text-align:center;color:var(--mut);font-size:.88rem;padding:2px 8px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@keyframes errin{from{opacity:0;transform:translateY(-3px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px)}30%{transform:translateX(7px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes flash{30%{box-shadow:0 0 0 4px var(--err)}}
+@keyframes pop{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}*:not(.shake){animation:none!important}.shake{animation:flash .5s!important}}
+@media (max-width:480px){main{padding:10px 8px 24px;gap:8px}.card{padding:10px}h1{font-size:1.1rem}.big{font-size:2rem}#q{font-size:1.3rem}.key{min-height:40px}.key small{font-size:.6rem}.btn{min-height:40px}.chip{min-width:40px}}
+</style>
+<style>
+/* iOS-style layer */
+:root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--mut:#6c6c70;--line:rgba(60,60,67,.16);--acc:#007aff;--accfg:#fff;--soft:rgba(118,118,128,.12);--key:#fff;--on:#34c759;--err:#e0261b;--errbg:rgba(255,59,48,.1);--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.07)}
+:root[data-theme=dark]{--bg:#1e1f29;--card:#282a36;--fg:#f8f8f2;--mut:#a4adcf;--line:rgba(248,248,242,.12);--acc:#bd93f9;--accfg:#21222c;--soft:rgba(98,114,164,.28);--key:#44475a;--on:#50fa7b;--err:#ff7b7b;--errbg:rgba(255,85,85,.15);--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}
+body{-webkit-font-smoothing:antialiased}
+h1{font:700 1.55rem/1.15 "Noto Sans",system-ui,sans-serif;letter-spacing:-.015em}
+.card{border:0;border-radius:18px;box-shadow:var(--sh);padding:14px 16px}
+.ico{border:0;border-radius:50%;background:var(--card);box-shadow:var(--sh);color:var(--acc)}
+.badge:empty{display:none}
+.badge{background:var(--soft);font-weight:600}
+#q{border:2px solid transparent;border-radius:12px;background:var(--soft)}
+#q:focus{border-color:var(--acc);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.field.bad #q{border-color:var(--err);background:var(--errbg);box-shadow:none}
+.field.nope #q{border-color:var(--err)}
+.btn{border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:600;background:var(--acc);color:var(--accfg);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 38%,transparent)}
+.btn.alt{background:var(--soft);color:var(--acc);box-shadow:none}
+.btn.ok{background:var(--on);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--on) 38%,transparent)}
+.ex{border:0;background:var(--soft);box-shadow:none;border-radius:999px}
+.hl .ex{border-radius:14px}
+.chip{background:var(--soft);border-radius:10px}
+.canon{border-top:.5px solid var(--line)}
+.opt{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;width:100%;margin-top:12px;padding-top:12px;border-top:.5px solid var(--line)}
+.opt input{appearance:none;-webkit-appearance:none;width:51px;height:31px;margin:0;flex:none;border-radius:99px;background:rgba(120,120,128,.32);position:relative;cursor:pointer;transition:background .25s}
+.opt input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .25s}
+.opt input:checked{background:var(--on)}
+.opt input:checked::after{transform:translateX(20px)}
+select{border:0;background:var(--soft);color:var(--acc);font-weight:600;border-radius:10px;padding:7px 12px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\203A";float:right;color:var(--mut);font-size:1.4rem;line-height:1;transform:rotate(90deg);transition:transform .2s}
+details[open]>summary::after{transform:rotate(-90deg)}
+#pal{background:var(--soft);padding:8px;border-radius:14px}
+.key{border:0;border-radius:8px;background:var(--key);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.key:disabled{box-shadow:none}
+.btn,.key,.ex{transition:transform .12s,opacity .12s,box-shadow .2s,background-color .2s}
+.btn:not(:disabled):active,.key:not(:disabled):active,.ex:active{transform:scale(.96);opacity:.8;box-shadow:none}
+#seal svg{border:0;border-radius:14px;box-shadow:var(--sh)}
+.note{background:var(--soft);border-radius:12px}
+:root{--dg:#ff3b30}
+:root[data-theme=dark]{--dg:#ff5555}
+.btn.danger{background:var(--dg);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--dg) 38%,transparent)}
+:root[data-theme=dark] .btn.danger{color:#21222c}
+.btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.cf p{margin:0 0 8px;color:var(--dg);font-weight:600}
+.cfb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){.card{padding:12px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 data-i="h"></h1><button id="gear" class="ico" type="button" aria-label="Settings" aria-expanded="false" aria-controls="sp">⚙</button></header>
+
+<section id="sp" class="card" hidden>
+<label><span data-i="lg"></span><select id="lgsel"></select></label>
+<label><span data-i="th"></span><select id="thsel"><option value="auto" data-i="au"></option><option value="light" data-i="li"></option><option value="dark" data-i="da"></option></select></label>
+<button id="ch" class="btn danger" type="button" data-i="cl"></button>
+<div id="cf" class="cf" hidden><p data-i="cw"></p><div class="cfb"><button id="cn" class="btn alt" type="button" data-i="cx"></button><button id="cd" class="btn danger" type="button" data-i="dl"></button></div></div>
+</section>
+
+<section class="card">
+<div class="lblrow"><label class="main" for="q" data-i="lb"></label><span class="badge" id="mode"></span></div>
+<div class="field" id="fld">
+<input id="q" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="" aria-describedby="err">
+<button class="clr" id="clr" type="button" aria-label="Clear" hidden>×</button>
+</div>
+<p class="err" id="err" role="alert" hidden></p>
+<label class="opt"><input type="checkbox" id="tt"><span><span data-i="ti"></span> <span class="cu" lang="cu-Glag">&#x2C00;&#x483;</span></span></label>
+<label class="opt"><input type="checkbox" id="dt"><span><span data-i="dt"></span> <span class="cu" lang="cu-Glag">&#xB7;&#x2C00;&#xB7;</span></span></label>
+</section>
+
+<section id="res" aria-live="polite"></section>
+
+<section class="card" id="hc" hidden>
+<div class="hh"><b data-i="hi"></b><button id="hb" class="ico" type="button" aria-expanded="true">▾</button></div>
+<div class="hl" id="hl"></div>
+</section>
+
+<details class="card" id="kd" open><summary data-i="kb"></summary><div id="pal"></div></details>
+
+<details class="card" id="sd"><summary data-i="se"></summary><div id="seal"></div><button id="sv" class="btn alt" type="button" data-i="sv"></button></details>
+<footer class="foot" data-i="ft"></footer>
+</main>
+
+<script>
+/* Glagolitic numerals: letters in alphabetical order, 1-9, 10-90, 100-900, and Ⱍ Ⱎ Ⱏ Ⱑ Ⱓ for 1000-5000.
+   Block U+2C00. 10 is Ⰺ (Ⰹ is read as the same value), 20 is Ⰻ; PE, YERI and SPIDERY HA have no value here. */
+const rng=(a,n)=>Array.from({length:n},(_,i)=>String.fromCharCode(0x2C00+a+i)).join("");
+const ONES=rng(0,9),TENS=rng(0x0A,9),HUND=rng(0x13,7)+rng(0x1B,2),THOU=rng(0x1D,3)+"\u2C21\u2C23",TITLO="\u0483",DOT="\u00b7",MAX=5999,LC="cu-Glag";
+const VAL={};
+[[ONES,1],[TENS,10],[HUND,100],[THOU,1000]].forEach(([t,s])=>[...t].forEach((c,i)=>VAL[c]=(i+1)*s));
+
+/* Input is case-insensitive; spaces, dots and titlo around or between the letters are ignored; Ⰹ is read as Ⰺ. */
+const norm=v=>v.replace(/[\s.\u0483\u00b7\u2022\u22c5\u2219]/g,"").toUpperCase().replace(/\u2C09/g,TENS[0]);
+
+/* 11-19: the ones come before the ten. */
+function signs(n){
+  const r=[],k=Math.floor(n/1000),h=Math.floor(n%1000/100),t=Math.floor(n%100/10),o=n%10;
+  if(k)r.push(THOU[k-1]);
+  if(h)r.push(HUND[h-1]);
+  if(t===1&&o)r.push(ONES[o-1],TENS[0]);
+  else{if(t)r.push(TENS[t-1]);if(o)r.push(ONES[o-1]);}
+  return r;
+}
+/* titlo: a single mark before the last letter. dots: a dot on each side of the numeral. The two can be combined. */
+function encode(n,titlo,dots){
+  const s=signs(n);
+  if(titlo){if(s.length===1)s[0]+=TITLO;else s[s.length-1]=TITLO+s[s.length-1];}
+  return dots?DOT+s.join("")+DOT:s.join("");
+}
+const signValue=g=>VAL[g];
+function parse(s){
+  const sg=[...s],bad=sg.find(c=>!(c in VAL));
+  if(bad!==undefined)return{bad};
+  return{sg,sum:sg.reduce((a,g)=>a+VAL[g],0)};
+}
+
+/* ---------- translations ---------- */
+const LN={en:"English",uk:"Українська",be:"Беларуская",ru:"Русский",bg:"Български",mk:"Македонски",sr:"Српски",cnr:"Crnogorski",rue:"Русиньскый",hr:"Hrvatski",cs:"Čeština",sk:"Slovenčina"};
+const L={
+en:{h:"Glagolitic Numerals Converter",lb:"Number or Glagolitic numeral",a:"Number → Glagolitic",b:"Glagolitic → number",hint:"Enter a number from 1 to 5 999 or a Glagolitic numeral. The direction is detected automatically.",cy:"In Glagolitic",nu:"Number",cp:"Copy",ti:"Titlo",z:"There is no zero in the Glagolitic system. Enter 1 or more.",s:"“{c}” is not a Glagolitic numeral. Use the keyboard below.",cn:"Correct form",kb:"Letter keyboard",hi:"History",lg:"Language",th:"Theme",au:"Auto",li:"Light",da:"Dark",cl:"Clear history",se:"Seal",sv:"Save SVG",gb:"Generated by",dt:"Dots"},
+uk:{h:"Конвертер глаголичних цифр",lb:"Число або глаголичний запис",a:"Число → глаголиця",b:"Глаголиця → число",hint:"Введіть число від 1 до 5 999 або глаголичний запис. Напрямок визначається автоматично.",cy:"Глаголицею",nu:"Число",cp:"Копіювати",ti:"Титло",z:"У глаголичній системі немає нуля. Введіть число від 1.",s:"«{c}» не є глаголичною цифрою. Скористайтеся клавіатурою нижче.",cn:"Правильний запис",kb:"Клавіатура літер",hi:"Історія",lg:"Мова",th:"Тема",au:"Авто",li:"Світла",da:"Темна",cl:"Стерти історію",se:"Печатка",sv:"Зберегти SVG",gb:"Створено в",dt:"Крапки"},
+be:{h:"Канвертар глаголічных лічбаў",lb:"Лік або глаголічны запіс",a:"Лік → глаголіца",b:"Глаголіца → лік",hint:"Увядзіце лік ад 1 да 5 999 або глаголічны запіс. Кірунак вызначаецца аўтаматычна.",cy:"Глаголіцай",nu:"Лік",cp:"Капіяваць",ti:"Цітла",z:"У глаголічнай сістэме няма нуля. Увядзіце лік ад 1.",s:"«{c}» не з’яўляецца глаголічнай лічбай. Скарыстайцеся клавіятурай ніжэй.",cn:"Правільны запіс",kb:"Клавіятура літар",hi:"Гісторыя",lg:"Мова",th:"Тэма",au:"Аўто",li:"Светлая",da:"Цёмная",cl:"Ачысціць гісторыю",se:"Пячатка",sv:"Захаваць SVG",gb:"Створана ў",dt:"Кропкі"},
+ru:{h:"Конвертер глаголических цифр",lb:"Число или глаголическая запись",a:"Число → глаголица",b:"Глаголица → число",hint:"Введите число от 1 до 5 999 или глаголическую запись. Направление определяется автоматически.",cy:"Глаголицей",nu:"Число",cp:"Копировать",ti:"Титло",z:"В глаголической системе нет нуля. Введите число от 1.",s:"«{c}» не является глаголической цифрой. Воспользуйтесь клавиатурой ниже.",cn:"Правильная запись",kb:"Клавиатура букв",hi:"История",lg:"Язык",th:"Тема",au:"Авто",li:"Светлая",da:"Тёмная",cl:"Очистить историю",se:"Печать",sv:"Сохранить SVG",gb:"Создано в",dt:"Точки"},
+bg:{h:"Конвертор на глаголически цифри",lb:"Число или глаголически запис",a:"Число → глаголица",b:"Глаголица → число",hint:"Въведете число от 1 до 5 999 или глаголически запис. Посоката се определя автоматично.",cy:"С глаголица",nu:"Число",cp:"Копиране",ti:"Титла",z:"В глаголическата система няма нула. Въведете число от 1.",s:"„{c}“ не е глаголическа цифра. Използвайте клавиатурата отдолу.",cn:"Правилен запис",kb:"Клавиатура с букви",hi:"История",lg:"Език",th:"Тема",au:"Авто",li:"Светла",da:"Тъмна",cl:"Изчисти историята",se:"Печат",sv:"Запази SVG",gb:"Създадено с",dt:"Точки"},
+mk:{h:"Конвертор на глаголски цифри",lb:"Број или глаголски запис",a:"Број → глаголица",b:"Глаголица → број",hint:"Внесете број од 1 до 5 999 или глаголски запис. Насоката се определува автоматски.",cy:"На глаголица",nu:"Број",cp:"Копирај",ti:"Титла",z:"Во глаголскиот систем нема нула. Внесете број од 1.",s:"„{c}“ не е глаголска цифра. Користете ја тастатурата подолу.",cn:"Правилен запис",kb:"Тастатура со букви",hi:"Историја",lg:"Јазик",th:"Тема",au:"Автоматски",li:"Светла",da:"Темна",cl:"Избриши историја",se:"Печат",sv:"Зачувај SVG",gb:"Создадено со",dt:"Точки"},
+sr:{h:"Конвертор глагољских бројева",lb:"Број или глагољски запис",a:"Број → глагољица",b:"Глагољица → број",hint:"Унесите број од 1 до 5 999 или глагољски запис. Смер се одређује аутоматски.",cy:"Глагољицом",nu:"Број",cp:"Копирај",ti:"Титла",z:"У глагољском систему нема нуле. Унесите број од 1.",s:"„{c}“ није глагољска цифра. Користите тастатуру испод.",cn:"Исправан запис",kb:"Тастатура са словима",hi:"Историја",lg:"Језик",th:"Тема",au:"Аутоматски",li:"Светла",da:"Тамна",cl:"Обриши историју",se:"Печат",sv:"Сачувај SVG",gb:"Направљено у",dt:"Тачке"},
+cnr:{h:"Konvertor glagoljskih brojeva",lb:"Broj ili glagoljski zapis",a:"Broj → glagoljica",b:"Glagoljica → broj",hint:"Unesite broj od 1 do 5 999 ili glagoljski zapis. Smjer se određuje automatski.",cy:"Glagoljicom",nu:"Broj",cp:"Kopiraj",ti:"Titla",z:"U glagoljskom sistemu nema nule. Unesite broj od 1.",s:"„{c}“ nije glagoljska cifra. Koristite tastaturu ispod.",cn:"Ispravan zapis",kb:"Tastatura sa slovima",hi:"Istorija",lg:"Jezik",th:"Tema",au:"Automatski",li:"Svijetla",da:"Tamna",cl:"Obriši istoriju",se:"Pečat",sv:"Sačuvaj SVG",gb:"Napravljeno u",dt:"Tačke"},
+rue:{h:"Конвертор глаголицькых цифр",lb:"Чісло або глаголицькый запис",a:"Чісло → глаголиця",b:"Глаголиця → чісло",hint:"Впишьте чісло од 1 до 5 999 або глаголицькый запис. Напрям ся вызначує автоматічно.",cy:"Глаголицёв",nu:"Чісло",cp:"Копіровати",ti:"Титло",z:"У глаголицькій сістемі нёт нуля. Впишьте чісло од 1.",s:"«{c}» — не глаголицька цифра. Хоснуйте клавіатуру долов.",cn:"Правилный запис",kb:"Клавіатура букв",hi:"Історія",lg:"Язык",th:"Тема",au:"Авто",li:"Світла",da:"Темна",cl:"Выдалити історію",se:"Печать",sv:"Зохранити SVG",gb:"Створено в",dt:"Крапкы"},
+hr:{h:"Pretvornik glagoljskih brojki",lb:"Broj ili glagoljski zapis",a:"Broj → glagoljica",b:"Glagoljica → broj",hint:"Unesite broj od 1 do 5 999 ili glagoljski zapis. Smjer se određuje automatski.",cy:"Glagoljicom",nu:"Broj",cp:"Kopiraj",ti:"Titla",z:"U glagoljskom sustavu nema nule. Unesite broj od 1.",s:"„{c}“ nije glagoljska znamenka. Upotrijebite tipkovnicu ispod.",cn:"Ispravan zapis",kb:"Tipkovnica sa slovima",hi:"Povijest",lg:"Jezik",th:"Tema",au:"Automatski",li:"Svijetla",da:"Tamna",cl:"Izbriši povijest",se:"Pečat",sv:"Spremi SVG",gb:"Izrađeno u",dt:"Točke"},
+cs:{h:"Převodník hlaholských číslic",lb:"Číslo nebo hlaholský zápis",a:"Číslo → hlaholice",b:"Hlaholice → číslo",hint:"Zadejte číslo od 1 do 5 999 nebo hlaholský zápis. Směr se určí automaticky.",cy:"Hlaholicí",nu:"Číslo",cp:"Kopírovat",ti:"Titlo",z:"V hlaholském systému není nula. Zadejte číslo od 1.",s:"„{c}“ není hlaholská číslice. Použijte klávesnici níže.",cn:"Správný zápis",kb:"Klávesnice písmen",hi:"Historie",lg:"Jazyk",th:"Motiv",au:"Auto",li:"Světlý",da:"Tmavý",cl:"Smazat historii",se:"Pečeť",sv:"Uložit SVG",gb:"Vytvořeno v",dt:"Tečky"},
+sk:{h:"Konvertor hlaholských číslic",lb:"Číslo alebo hlaholský zápis",a:"Číslo → hlaholika",b:"Hlaholika → číslo",hint:"Zadajte číslo od 1 do 5 999 alebo hlaholský zápis. Smer sa určí automaticky.",cy:"Hlaholikou",nu:"Číslo",cp:"Kopírovať",ti:"Titlo",z:"V hlaholskom systéme nie je nula. Zadajte číslo od 1.",s:"„{c}“ nie je hlaholská číslica. Použite klávesnicu nižšie.",cn:"Správny zápis",kb:"Klávesnica písmen",hi:"História",lg:"Jazyk",th:"Motív",au:"Auto",li:"Svetlý",da:"Tmavý",cl:"Vymazať históriu",se:"Pečať",sv:"Uložiť SVG",gb:"Vytvorené v",dt:"Bodky"}
+};
+const Y={
+en:{ft:"If this converter was useful, please say a prayer, at least once, for the servant of God Roman."},
+uk:{ft:"Якщо конвертер був корисний, помоліться хоча б раз за раба Божого Романа."},
+be:{ft:"Калі канвертар быў карысны, памаліцеся хоць раз за раба Божага Рамана."},
+ru:{ft:"Если конвертер был полезен, помолитесь хотя бы раз о рабе Божием Романе."},
+bg:{ft:"Ако конверторът ви е бил полезен, помолете се поне веднъж за раба Божий Роман."},
+mk:{ft:"Ако конверторот ви беше корисен, помолете се барем еднаш за слугата Божји Роман."},
+sr:{ft:"Ако вам је конвертор био користан, помолите се бар једном за слугу Божјег Романа."},
+cnr:{ft:"Ako vam je konvertor bio koristan, pomolite se bar jednom za slugu Božjeg Romana."},
+rue:{ft:"Кедь конвертор быв поможный, помолте ся хоць раз за раба Божого Романа."},
+hr:{ft:"Ako vam je pretvornik bio koristan, pomolite se barem jednom za slugu Božjeg Romana."},
+cs:{ft:"Pokud vám převodník pomohl, pomodlete se alespoň jednou za služebníka Božího Romana."},
+sk:{ft:"Ak vám konvertor pomohol, pomodlite sa aspoň raz za služobníka Božieho Romana."}
+};
+const YEAR=new Date().getFullYear();
+const Z={
+en:{cw:"The history will be permanently deleted from this device.",dl:"Delete",cx:"Cancel"},
+uk:{cw:"Історію буде остаточно видалено з цього пристрою.",dl:"Видалити",cx:"Скасувати"},
+be:{cw:"Гісторыя будзе канчаткова выдалена з гэтай прылады.",dl:"Выдаліць",cx:"Скасаваць"},
+ru:{cw:"История будет безвозвратно удалена с этого устройства.",dl:"Удалить",cx:"Отмена"},
+bg:{cw:"Историята ще бъде изтрита завинаги от това устройство.",dl:"Изтрий",cx:"Отказ"},
+mk:{cw:"Историјата ќе биде трајно избришана од овој уред.",dl:"Избриши",cx:"Откажи"},
+sr:{cw:"Историја ће бити трајно обрисана са овог уређаја.",dl:"Обриши",cx:"Откажи"},
+cnr:{cw:"Istorija će biti trajno obrisana s ovog uređaja.",dl:"Obriši",cx:"Otkaži"},
+rue:{cw:"Історія буде назавжди выдалена з того пристрою.",dl:"Выдалити",cx:"Скасовати"},
+hr:{cw:"Povijest će biti trajno izbrisana s ovog uređaja.",dl:"Izbriši",cx:"Odustani"},
+cs:{cw:"Historie bude trvale smazána z tohoto zařízení.",dl:"Smazat",cx:"Zrušit"},
+sk:{cw:"História bude natrvalo vymazaná z tohto zariadenia.",dl:"Vymažať",cx:"Zrušiť"}
+};
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ck={get(){try{const m=document.cookie.match(/(?:^|; )glagLast=([^;]*)/);return m?decodeURIComponent(m[1]):""}catch(e){return""}},set(v){try{document.cookie="glagLast="+encodeURIComponent(v)+";max-age=31536000;path=/;SameSite=Lax"}catch(e){}}};
+function nb(s){return s.replace(/(^|[\s(«])([A-Za-zА-Яа-яІіЇїЄєҐґ]{1,2})\s/g,"$1$2\u00a0").replace(/\s—/g,"\u00a0—").replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u202f");}
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=nb(text);return e;}
+function btn(text,cls,fn){const b=el("button","btn "+cls,text);b.type="button";b.onclick=fn;return b;}
+
+function pick(){
+  const w=new URLSearchParams(location.search).get("lang");
+  for(const c of [w,ls.get("glag-lang"),...(navigator.languages||[navigator.language])]){
+    if(!c)continue;const l=String(c).toLowerCase();
+    const b=/^cnr|^sr-(latn-)?me/.test(l)?"cnr":l.split("-")[0];
+    if(LN[b])return b;
+  }
+  return"en";
+}
+let lang=pick();
+function T(k,v){const s=(L[lang]||{})[k]||(Y[lang]||{})[k]||(Z[lang]||{})[k]||L.en[k]||Y.en[k]||Z.en[k];return v==null?s:s.replace("{c}",v);}
+
+const o={titlo:false,dots:false,hh:false};
+try{Object.assign(o,JSON.parse(ls.get("glag-prefs")||"{}"));}catch(e){}
+const q=$("q"),res=$("res"),mode=$("mode"),clr=$("clr"),tt=$("tt"),dt=$("dt"),pal=$("pal");
+tt.checked=o.titlo=!!o.titlo;dt.checked=o.dots=!!o.dots;o.hh=!!o.hh;
+const savePrefs=()=>ls.set("glag-prefs",JSON.stringify(o));
+tt.onchange=()=>{o.titlo=tt.checked;savePrefs();update();};
+dt.onchange=()=>{o.dots=dt.checked;savePrefs();update();};
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  const t=ls.get("glag-theme")||"auto";
+  document.documentElement.dataset.theme=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light";
+}
+try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",applyTheme);}catch(e){}
+
+/* ---------- history ---------- */
+let hist=[],ht,curN=0;
+try{hist=JSON.parse(ls.get("glag-hist")||"[]");}catch(e){}
+function drawHist(){
+  $("ch").disabled=!hist.length;
+  $("hc").hidden=!hist.length;$("hl").hidden=o.hh;$("hb").textContent=o.hh?"▸":"▾";$("hb").setAttribute("aria-expanded",String(!o.hh));
+  $("hl").replaceChildren();
+  hist.forEach(h=>{
+    const b=el("button","ex");b.type="button";
+    const c=el("span","cu",encode(h.n,false));c.lang=LC;
+    b.append(el("span","num",fmt(h.n)),c);
+    b.onclick=()=>{q.value=h.r;update();};
+    $("hl").append(b);
+  });
+}
+function saveHist(raw,n){
+  hist=[{r:raw.trim(),n},...hist.filter(h=>h.n!==n)].slice(0,12);
+  ls.set("glag-hist",JSON.stringify(hist));ck.set(raw.trim());drawHist();
+}
+$("hb").onclick=()=>{o.hh=!o.hh;savePrefs();drawHist();};
+$("ch").onclick=()=>{$("ch").hidden=true;$("cf").hidden=false;};
+$("cn").onclick=()=>{$("cf").hidden=true;$("ch").hidden=false;};
+$("cd").onclick=()=>{hist=[];ls.set("glag-hist","[]");drawHist();$("cf").hidden=true;$("ch").hidden=false;};
+
+/* ---------- seal ---------- */
+function sealSVG(n,exp){
+  const out=[],fam="'Noto Sans Glagolitic','Segoe UI Historic','DejaVu Sans','Noto Sans',serif";
+  const R=n?String(n).length:4;
+  for(let k=0;k<R;k++){
+    const set=[ONES,TENS,HUND,THOU][k],d=Math.floor(n/10**k)%10,r=76+42*k,fs=(26+1.6*k).toFixed(1);
+    for(let j=0;j<set.length;j++){
+      const a=(-90+40*j)*Math.PI/180;
+      out.push(`<text x="${(500+r*Math.cos(a)).toFixed(1)}" y="${(500+r*Math.sin(a)).toFixed(1)}" font-size="${fs}" fill="${d===j+1?"#c8102e":"#000"}">${set[j]}</text>`);
+    }
+  }
+  const s=String(n||""),fs0=Math.min(34,175/Math.max(s.length,1));
+  const font=exp?`<style>@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Glagolitic&amp;display=swap');</style>`:"";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1050" width="1000" height="1050" font-family="${fam}" text-anchor="middle" dominant-baseline="central">${font}<rect width="1000" height="1050" fill="#fff"/><circle cx="500" cy="500" r="486" fill="none" stroke="#d93a32" stroke-width="10"/><g transform="translate(500 500) scale(${Math.min(2.2,426/(76+42*(R-1))).toFixed(3)}) translate(-500 -500)">${out.join("")}</g><text x="500" y="500" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="${fs0.toFixed(1)}" fill="#000">${s}</text><text x="500" y="1027" font-family="'Noto Sans',Arial,sans-serif" font-size="24" fill="#444">${esc(T("gb"))} dec2glag (Slovjinika, https://github.com/slovjinika/dec2glag) · CC BY-SA 4.0</text></svg>`;
+}
+const drawSeal=()=>{$("seal").innerHTML=sealSVG(curN||YEAR,false);};
+$("sv").onclick=()=>{
+  const b=new Blob([sealSVG(curN||YEAR,true)],{type:"image/svg+xml"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="glagolitic-seal-"+(curN||YEAR)+".svg";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
+/* ---------- errors, copy ---------- */
+let errNew="";
+function setErr(t){
+  const f=$("fld"),e=$("err");
+  e.textContent=t?nb(t):"";e.hidden=!t;
+  f.classList.toggle("bad",!!t);q.setAttribute("aria-invalid",t?"true":"false");
+}
+function fail(text){errNew=text;setErr(text);}
+let nopeT;
+function shake(){const f=$("fld");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake","nope");clearTimeout(nopeT);nopeT=setTimeout(()=>f.classList.remove("nope"),500);}
+
+let current="";
+async function copy(text,b){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}
+  catch(e){
+    const t=el("textarea");t.value=text;t.style.cssText="position:fixed;opacity:0";
+    document.body.append(t);t.select();
+    try{ok=document.execCommand("copy");}catch(e2){}
+    t.remove();
+  }
+  const old=b.textContent;b.textContent=ok?"✓":"✗";b.classList.toggle("ok",ok);
+  setTimeout(()=>{b.textContent=old;b.classList.remove("ok");},1400);
+}
+function parts(sg){
+  const w=el("div","parts");
+  sg.forEach(g=>{const c=el("span","chip");const b=el("b","cu",g);b.lang=LC;c.append(b,el("i",null,fmt(signValue(g))));w.append(c);});
+  return w;
+}
+function card(label,big,glag,sg,copyText){
+  const c=el("div","card");
+  c.append(el("div","lbl",label));
+  const r=el("div","row"),b=el("div","big "+(glag?"cu":"num"),big);if(glag)b.lang=LC;
+  r.append(b,btn(T("cp"),"copy",e=>copy(copyText,e.currentTarget)));
+  c.append(r,parts(sg));
+  current=copyText;res.append(c);return c;
+}
+function idle(){
+  const c=el("div","card");
+  c.append(el("p",null,T("hint")));
+  [String(YEAR),"1483",encode(YEAR,false),encode(583,false),encode(1280,false,true)].forEach(x=>{
+    const b=el("button","ex cu",x);b.type="button";
+    b.onclick=()=>{q.value=x;update();q.focus();};c.append(b);
+  });
+  res.append(c);current="";
+}
+
+/* ---------- main render ---------- */
+function render(){
+  const raw=q.value,s=norm(raw);
+  clr.hidden=!raw;res.replaceChildren();current="";
+  if(!s){mode.textContent="";return idle();}
+  if(/\d/.test(s)){
+    mode.textContent=T("a");
+    if(/[^\d.,_]/.test(s))return fail(T("s",raw.replace(/[\d\s.,_\u0483\u00b7\u2022\u22c5\u2219]/g,"")[0]));
+    const n=Math.min(MAX,Number(s.replace(/\D/g,"")));
+    if(n<1)return fail(T("z"));
+    curN=n;
+    const t=encode(n,o.titlo,o.dots);
+    return void card(T("cy"),t,true,signs(n),t);
+  }
+  mode.textContent=T("b");
+  const p=parse(s);
+  if(p.bad)return fail(T("s",[...raw].find(ch=>norm(ch)===p.bad)||p.bad));
+  if(p.sum<1||p.sum>MAX)return fail(T("z"));
+  curN=p.sum;
+  const c=card(T("nu"),fmt(p.sum),false,p.sg,String(p.sum));
+  const canon=encode(p.sum,o.titlo,o.dots);
+  if(raw.trim()!==canon){
+    const k=el("div","canon");k.append(el("div","lbl",T("cn")));
+    const b=el("button","ex cu",canon);b.type="button";b.lang=LC;
+    b.onclick=()=>{q.value=canon;update();q.focus();};
+    k.append(b);c.append(k);
+  }
+}
+
+/* ---------- input handling ---------- */
+const prev={v:"",s:0,e:0};
+function snap(){prev.v=q.value;prev.s=q.selectionStart;prev.e=q.selectionEnd;}
+function update(){
+  errNew="";curN=0;render();if(!errNew)setErr("");snap();drawSeal();
+  clearTimeout(ht);if(curN)ht=setTimeout(()=>saveHist(q.value,curN),900);
+}
+function over(v){
+  const s=norm(v);
+  if(/\d/.test(s))return!/[^\d.,_]/.test(s)&&Number(s.replace(/\D/g,""))>MAX;
+  const p=parse(s);return!p.bad&&p.sum>MAX;
+}
+function act(){
+  if(over(q.value)){q.value=prev.v;q.setSelectionRange(prev.s,prev.e);shake();return;}
+  update();if(errNew)shake();
+}
+function insert(t){
+  const had=document.activeElement===q,a=q.selectionStart??q.value.length,b=q.selectionEnd??a;
+  q.setRangeText(t,a,b,"end");act();if(had)q.focus();
+}
+function back(){
+  const had=document.activeElement===q,a=q.selectionStart,b=q.selectionEnd;
+  if(a!==b)q.setRangeText("",a,b,"end");else if(a>0)q.setRangeText("",a-1,a,"end");
+  update();if(had)q.focus();
+}
+function key(txt,sub,title,ins){
+  const b=el("button","key");b.type="button";b.title=title;b.setAttribute("aria-label",title);b.dataset.ins=ins;
+  const k=el("span","k cu",txt);k.lang=LC;b.append(k,el("small",null,sub));return b;
+}
+[[ONES,1],[TENS,10],[HUND,100],[THOU,1000]].forEach(([set,k])=>{
+  const r=el("div","prow");
+  [...set].forEach((c,i)=>r.append(key(c,String((i+1)*k),c+" = "+(i+1)*k,c)));
+  if(k===1000){const bs=key("⌫","","⌫","");bs.dataset.back="1";bs.style.gridColumn="span 4";r.append(bs);}
+  pal.append(r);
+});
+pal.addEventListener("mousedown",e=>e.preventDefault());
+pal.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.back)back();else insert(b.dataset.ins);
+});
+clr.onclick=()=>{q.value="";update();q.focus();};
+q.addEventListener("input",act);
+["click","keyup","focus","select"].forEach(ev=>q.addEventListener(ev,snap));
+q.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){q.value="";update();}
+  else if(e.key==="Enter"&&current){const b=res.querySelector(".copy");if(b)copy(current,b);}
+  else if((e.key==="ArrowUp"||e.key==="ArrowDown")&&/^[\d\s.,_]+$/.test(q.value)){
+    e.preventDefault();
+    const n=Number(q.value.replace(/\D/g,""))+(e.key==="ArrowUp"?1:-1)*(e.shiftKey?10:1);
+    q.value=String(Math.min(MAX,Math.max(1,n)));update();
+  }
+});
+addEventListener("pagehide",()=>{if(curN)ck.set(q.value.trim());});
+
+/* ---------- settings & language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.title=T("h")+" — dec2glag";
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=nb(T(e.dataset.i)));
+  $("lgsel").value=lang;update();
+}
+Object.entries(LN).forEach(([c,n])=>{const op=el("option",null,n);op.value=c;$("lgsel").append(op);});
+$("lgsel").onchange=e=>{lang=e.target.value;ls.set("glag-lang",lang);applyLang();};
+$("thsel").value=ls.get("glag-theme")||"auto";
+$("thsel").onchange=e=>{ls.set("glag-theme",e.target.value);applyTheme();};
+$("gear").onclick=()=>{$("sp").hidden=!$("sp").hidden;$("gear").setAttribute("aria-expanded",String(!$("sp").hidden));};
+if(innerWidth>=700)$("sd").open=true;
+
+applyTheme();
+q.placeholder=YEAR+" · "+encode(YEAR,false);
+const last=ck.get();if(last)q.value=last;
+drawHist();applyLang();
+</script>
+</body>
+</html>
